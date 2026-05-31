@@ -1,0 +1,217 @@
+﻿@model List<CricInsight.Models.Team>
+
+@{
+    ViewData["Title"] = "Teams";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var colors = new Dictionary<string, string> {
+        {"PAK", "#93c5fd"}, {"IND", "#FAC775"},
+        {"AUS", "#fcd34d"}, {"ENG", "#c4b5fd"}
+    };
+}
+
+<style>
+    .teams-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+
+    .team-card {
+        background: linear-gradient(145deg, #0d1117, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+        .team-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2);
+        }
+
+    .team-code-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        background: rgba(124, 58, 237, 0.12);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        flex-shrink: 0;
+    }
+
+    .team-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .stat-mini {
+        background: #080c12;
+        border: 1px solid rgba(124, 58, 237, 0.1);
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        flex: 1;
+    }
+
+    .stat-mini-val {
+        font-size: 20px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1;
+    }
+
+    .stat-mini-lbl {
+        font-size: 10px;
+        color: #484f58;
+        margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .btn-del-team {
+        width: 100%;
+        background: rgba(248, 81, 73, 0.08);
+        border: 1px solid rgba(248, 81, 73, 0.2);
+        color: #f85149;
+        border-radius: 8px;
+        padding: 8px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 14px;
+    }
+
+        .btn-del-team:hover {
+            background: rgba(248, 81, 73, 0.15);
+            border-color: rgba(248, 81, 73, 0.4);
+            box-shadow: 0 4px 12px rgba(248, 81, 73, 0.15);
+        }
+
+    .modal-inner {
+        background: linear-gradient(145deg, #0d1117, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 8px 40px rgba(124, 58, 237, 0.2);
+    }
+
+    .section-box {
+        background: #080c12;
+        border: 1px solid rgba(124, 58, 237, 0.1);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 14px;
+    }
+
+    .section-label {
+        font-size: 11px;
+        color: #7c3aed;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+</style>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+    <div>
+        <h1>Teams</h1>
+        <p>Manage all cricket teams</p>
+    </div>
+    <button class="btn-green" onclick="document.getElementById('addModal').style.display='flex'">
+        <i class="bi bi-plus"></i> Add Team
+    </button>
+</div>
+
+<div class="teams-grid" id="teamsContainer">
+    @foreach (var t in Model)
+    {
+        var color = colors.ContainsKey(t.TeamCode) ? colors[t.TeamCode] : "#a78bfa";
+
+        <div class="team-card" style="border-top: 3px solid @color;">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="team-code-box" style="color:@color;">
+                    @t.TeamCode
+                </div>
+                <div>
+                    <div class="team-name">@t.TeamName</div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-0">
+                <div class="stat-mini">
+                    <div class="stat-mini-val">@t.PlayerCount</div>
+                    <div class="stat-mini-lbl">Players</div>
+                </div>
+                <div class="stat-mini">
+                    <div class="stat-mini-val">@t.MatchCount</div>
+                    <div class="stat-mini-lbl">Matches</div>
+                </div>
+            </div>
+
+            <form method="post" asp-action="DeleteTeam" asp-controller="Teams">
+                <input type="hidden" name="teamId" value="@t.TeamId" />
+                <button type="submit" class="btn-del-team"
+                        onclick="return confirm('Delete @t.TeamName?')">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+            </form>
+        </div>
+    }
+</div>
+
+<!-- Add Modal -->
+<div id="addModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+    <div class="modal-inner" style="width:420px; max-width:95%;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h5 style="color:#ffffff; font-size:16px; margin:0;">Add New Team</h5>
+                <p style="color:#6e7681; font-size:12px; margin:4px 0 0;">Fill in the team details</p>
+            </div>
+            <button onclick="closeModal()" style="background:transparent; border:none; color:#8b949e; font-size:20px; cursor:pointer;">&times;</button>
+        </div>
+
+        <form method="post" asp-action="AddTeam" asp-controller="Teams">
+            <div class="section-box">
+                <div class="section-label">Team Info</div>
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Team Name *</label>
+                        <input type="text" name="teamName" class="form-control" placeholder="e.g. New Zealand" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Short Code *</label>
+                        <input type="text" name="teamCode" class="form-control" placeholder="e.g. NZ" maxlength="3" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-2">
+                <button type="button" onclick="closeModal()"
+                        style="background:transparent; border:1px solid #30363d; color:#8b949e; border-radius:8px; padding:8px 18px; font-size:13px; cursor:pointer;">
+                    Cancel
+                </button>
+                <button type="submit" class="btn-green">
+                    <i class="bi bi-floppy"></i> Save Team
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function closeModal() {
+        document.getElementById('addModal').style.display = 'none';
+    }
+</script>

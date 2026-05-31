@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CricInsight</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: black;
+            color: #c9d1d9;
+            font-family: sans-serif;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: black;
+            border-right: 1px solid #5b21b6;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: #7c3aed; 
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; 
+            text-align: left;
+            padding-left: 28px;
+            padding-top: 10px;
+            padding-bottom: 28px; 
+            margin-bottom: 18px; 
+            border-bottom: 1px solid #21262d;
+        }
+
+            .sidebar-logo .logo-name {
+                font-size: 18px;
+                font-weight: 600;
+                color: #ffffff;
+            }
+
+                .sidebar-logo .logo-name span {
+                    color: #7c3aed;
+                }
+
+            .sidebar-logo .logo-sub {
+                font-size: 10px;
+                color: lightgray;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                margin-top: 4px;
+            }
+
+       
+
+        .sidebar-section {
+            font-size: 10px;
+            border-top: 1px solid rgba(124, 58, 237, 0.2);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 0 20px;
+            margin-bottom: 6px;
+            margin-top: 10px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 20px;
+            font-size: 13px;
+            color: #8b949e;
+            text-decoration: none;
+            transition: all .15s;
+        }
+
+            .sidebar-link:hover {
+                background-color: #1e1b2e;
+                color: #ffffff;
+            }
+
+            .sidebar-link.active {
+                background-color: #1e1b2e;
+                color: #ffffff;
+                border-left: 2px solid #5b21b6;
+            }
+
+            .sidebar-link i {
+                font-size: 15px;
+            }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid rgba(124, 58, 237, 0.2);
+            padding-top: 12px;
+        }
+
+        .sidebar-link.logout-link {
+            color: #c4b5fd;
+        }
+
+            .sidebar-link.logout-link:hover {
+                background: #1e1b2e;
+                color: #ffffff;
+                border-left: 2px solid #7c3aed;
+            }
+
+        .main-content {
+            margin-left: 220px;
+            flex: 1;
+            padding: 25px;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+            .page-header h1 {
+                font-size: 32px;
+                font-weight: 600;
+                color: #fff;
+                margin: 0;
+                letter-spacing: 0px;
+                font-family: inherit;
+            }
+
+            .page-header p {
+                font-size: 13px;
+                color: #484f58;
+            }
+
+        .stat-card {
+            background-color: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8b949e;
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .stat-sub {
+            font-size: 11px;
+            color: #3d444d;
+            margin-top: 4px;
+        }
+
+        .card-dark {
+            background-color: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-title-sm {
+            font-size: 13px;
+            font-weight: 500;
+            color: #8b949e;
+            margin-bottom: 12px;
+        }
+
+        .table-dark-custom {
+            color: #c9d1d9;
+            font-size: 12px;
+        }
+
+            .table-dark-custom th {
+                color: #484f58;
+                font-weight: 500;
+                border-color: #21262d;
+                font-size: 11px;
+                background-color: #161b22;
+            }
+
+            .table-dark-custom td {
+                border-color: #21262d;
+                vertical-align: middle;
+            }
+
+            .table-dark-custom tbody tr:hover {
+                background-color: #1c2128;
+            }
+
+        .badge-t20 {
+            background-color: #085041;
+            color: #5DCAA5;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .badge-odi {
+            background-color: #0C447C;
+            color: #85B7EB;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .badge-test {
+            background-color: #633806;
+            color: #FAC775;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .tag-pak {
+            background: #0f3460;
+            color: #93c5fd;
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .tag-ind {
+            background: #3d1a00;
+            color: #FAC775;
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .tag-aus {
+            background: #3d2e00;
+            color: #fcd34d;
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .tag-eng {
+            background: #5b21b6;
+            color: #c4b5fd;
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .btn-green {
+            background-color: #5b21b6;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 16px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+            .btn-green:hover {
+                background-color: #1e1b2e;
+                color: #ffffff;
+            }
+
+        .btn-edit {
+            background-color: black;
+            color: #93c5fd;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .btn-del {
+            background-color: #3d1515;
+            color: #F09595;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .form-control, .form-select {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            color: #e6edf3;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+            .form-control:focus, .form-select:focus {
+                background-color: #161b22;
+                border-color: #5b21b6;
+                color: #e6edf3;
+                box-shadow: none;
+            }
+
+        .form-label {
+            color: #8b949e;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .form-control::placeholder {
+            color: #3d444d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div>
+                <span class="logo-dot"></span>
+                <span class="logo-name">Cric<span>Insight</span></span>
+            </div>
+            <div class="logo-sub">Where Data Meets the Pitch</div>
+        </div>
+
+        @* <div class="sidebar-section">Main Menu</div> *@
+        <a href="/Dashboard/Index" class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
+            <i class="bi bi-house"></i> Dashboard
+        </a>
+        <a href="/Players/Index" class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Players" ? "active" : "")">
+            <i class="bi bi-person"></i> Players
+        </a>
+        <a href="/Teams/Index" class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Teams" ? "active" : "")">
+            <i class="bi bi-people"></i> Teams
+        </a>
+        <a href="/Match/Index" class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Match" ? "active" : "")">
+            <i class="bi bi-calendar3"></i> Matches
+        </a>
+        
+        <div class="sidebar-bottom">
+            <a href="/Account/Logout" class="sidebar-link logout-link">
+                <i class="bi bi-box-arrow-left"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+</body>
+</html>

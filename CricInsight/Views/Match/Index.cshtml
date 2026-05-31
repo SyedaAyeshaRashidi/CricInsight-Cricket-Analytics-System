@@ -1,0 +1,396 @@
+﻿@using CricInsight.Models
+@model List<Match>
+
+@{
+    ViewData["Title"] = "Matches";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .m-card {
+        background: linear-gradient(145deg, #0d1117, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+    }
+
+    .modal-inner {
+        background: linear-gradient(145deg, #0d1117, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 8px 40px rgba(124, 58, 237, 0.2);
+    }
+
+    .section-box {
+        background: #080c12;
+        border: 1px solid rgba(124, 58, 237, 0.1);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 14px;
+    }
+
+    .section-label {
+        font-size: 11px;
+        color: #7c3aed;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .m-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .m-table thead th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #484f58;
+            padding: 0 10px 12px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .m-table tbody tr {
+            border-top: 1px solid rgba(255,255,255,0.04);
+            transition: background 0.15s;
+        }
+
+            .m-table tbody tr:hover {
+                background: rgba(124, 58, 237, 0.05);
+            }
+
+        .m-table tbody td {
+            padding: 11px 10px;
+            font-size: 13px;
+            color: #c9d1d9;
+        }
+
+    .badge-t20 {
+        background: #0c2a4a;
+        color: #60a5fa;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 20px;
+    }
+
+    .badge-odi {
+        background: #0a2e1a;
+        color: #4ade80;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 20px;
+    }
+
+    .badge-test {
+        background: #2a1a0a;
+        color: #fb923c;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 20px;
+    }
+
+    .winner-tag {
+        background: rgba(16, 142, 102, 0.15);
+        color: #5DCAA5;
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .upcoming-tag {
+        background: rgba(147, 197, 253, 0.1);
+        color: #93c5fd;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+
+    .draw-tag {
+        background: rgba(255,255,255,0.05);
+        color: #6e7681;
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+
+    .form-select-dark {
+        background: #080c12;
+        color: #c9d1d9;
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 8px;
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+        .form-select-dark:focus {
+            outline: none;
+            border-color: rgba(124, 58, 237, 0.5);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+    .form-control-dark {
+        background: #080c12;
+        color: #c9d1d9;
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 8px;
+        font-size: 13px;
+        padding: 8px 12px;
+        width: 100%;
+    }
+
+        .form-control-dark:focus {
+            outline: none;
+            border-color: rgba(124, 58, 237, 0.5);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+</style>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+    <div>
+        <h1>Matches</h1>
+        <p>Manage all cricket matches</p>
+    </div>
+    <button class="btn-green" onclick="openAddModal()">
+        <i class="bi bi-plus"></i> Add Match
+    </button>
+</div>
+
+<div class="m-card">
+    <div class="d-flex gap-2 mb-3">
+        <select id="formatFilter" class="form-select-dark" style="max-width:160px;" onchange="filterTable()">
+            <option value="">All Formats</option>
+            <option value="T20">T20</option>
+            <option value="ODI">ODI</option>
+            <option value="Test">Test</option>
+        </select>
+        <select id="teamFilter" class="form-select-dark" style="max-width:160px;" onchange="filterTable()">
+            <option value="">All Teams</option>
+            @foreach (var t in (ViewBag.Teams as List<Team> ?? new List<Team>()))
+            {
+                <option value="@t.TeamName">@t.TeamName</option>
+            }
+        </select>
+    </div>
+
+    <table class="m-table" id="matchTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Teams</th>
+                <th>Format</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Winner</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count > 0)
+            {
+                int i = 1;
+                foreach (var m in Model)
+                {
+                    string dateStr = m.MatchDate != null
+                    ? ((DateTime)m.MatchDate).ToString("dd MMM yyyy")
+                    : "—";
+
+                    bool isFuture = m.MatchDate != null
+                    && (DateTime)m.MatchDate > DateTime.Today;
+
+                    <tr>
+                        <td style="color:#6e7681;">@i</td>
+                        <td style="font-weight:500; color:#fff;">@m.Team1Name vs @m.Team2Name</td>
+                        <td>
+                            @{
+                                var fc = m.Format switch
+                                {
+                                    "T20" => "badge-t20",
+                                    "ODI" => "badge-odi",
+                                    _ => "badge-test"
+                                };
+                            }
+                            <span class="@fc">@m.Format</span>
+                        </td>
+                        <td>@dateStr</td>
+                        <td style="color:#8b949e;">@m.Venue</td>
+                        <td>
+                            @if (isFuture)
+                            {
+                                <span class="upcoming-tag">Upcoming</span>
+                            }
+                            else if (m.WinnerTeamName != null && m.WinnerTeamName != "")
+                            {
+                                <span class="winner-tag">@m.WinnerTeamName</span>
+                            }
+                            else
+                            {
+                                <span class="draw-tag">Draw</span>
+                            }
+                        </td>
+                        <td>
+                            <form method="post" asp-action="DeleteMatch" asp-controller="Match" style="display:inline;">
+                                <input type="hidden" name="matchId" value="@m.MatchId" />
+                                <button type="submit" class="btn-del"
+                                        onclick="return confirm('Delete this match?')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" style="text-align:center; color:#484f58; padding:30px;">
+                        <i class="bi bi-calendar-x" style="font-size:24px; display:block; margin-bottom:8px;"></i>
+                        No matches scheduled
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Add Modal -->
+<div id="addModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+    <div class="modal-inner" style="width:640px; max-width:95%; max-height:92vh; overflow-y:auto;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h5 style="color:#fff; margin:0; font-size:16px;">Add New Match</h5>
+                <p style="color:#6e7681; font-size:12px; margin:4px 0 0;">Fill in the match details</p>
+            </div>
+            <button onclick="closeModal()" style="background:none; border:none; color:#8b949e; font-size:22px; cursor:pointer;">&times;</button>
+        </div>
+
+        <form method="post" asp-action="AddMatch" asp-controller="Match">
+
+            <div class="section-box">
+                <div class="section-label">Teams</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Team 1 *</label>
+                        <select name="team1Id" id="team1" class="form-select-dark" style="width:100%;" required onchange="updateWinnerOptions()">
+                            <option value="">Select team</option>
+                            @foreach (var t in (ViewBag.Teams as List<Team> ?? new List<Team>()))
+                            {
+                                <option value="@t.TeamId">@t.TeamName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Team 2 *</label>
+                        <select name="team2Id" id="team2" class="form-select-dark" style="width:100%;" required onchange="updateWinnerOptions()">
+                            <option value="">Select team</option>
+                            @foreach (var t in (ViewBag.Teams as List<Team> ?? new List<Team>()))
+                            {
+                                <option value="@t.TeamId">@t.TeamName</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-label">Match Details</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Format *</label>
+                        <select name="format" class="form-select-dark" style="width:100%;">
+                            <option>T20</option>
+                            <option>ODI</option>
+                            <option>Test</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date *</label>
+                        <input type="date" name="matchDate" id="matchDate" class="form-control-dark" required />
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Venue *</label>
+                        <input type="text" name="venue" class="form-control-dark" placeholder="e.g. Dubai Stadium" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-label">Result</div>
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label">Winner</label>
+                        <select name="winnerTeamId" id="winnerTeam" class="form-select-dark" style="width:100%;">
+                            <option value="">Draw / No Result</option>
+                        </select>
+                        <small style="color:#484f58; font-size:11px; margin-top:4px; display:block;">
+                            Winner options appear after selecting both teams. Leave blank for upcoming matches.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-2">
+                <button type="button" onclick="closeModal()"
+                        style="background:transparent; border:1px solid #30363d; color:#8b949e; border-radius:8px; padding:8px 18px; font-size:13px; cursor:pointer;">
+                    Cancel
+                </button>
+                <button type="submit" class="btn-green">
+                    <i class="bi bi-floppy"></i> Save Match
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openAddModal() { document.getElementById('addModal').style.display = 'flex'; }
+    function closeModal()   { document.getElementById('addModal').style.display = 'none'; }
+
+    function updateWinnerOptions() {
+        const t1  = document.getElementById('team1');
+        const t2  = document.getElementById('team2');
+        const win = document.getElementById('winnerTeam');
+        const t1Id = t1.value;
+        const t2Id = t2.value;
+
+        if (t1Id && t2Id && t1Id === t2Id) {
+            alert('Teams cannot be the same!');
+            t2.value = '';
+            return;
+        }
+
+        win.innerHTML = '<option value="">Draw / No Result</option>';
+        if (t1Id) win.add(new Option(t1.options[t1.selectedIndex].text, t1Id));
+        if (t2Id) win.add(new Option(t2.options[t2.selectedIndex].text, t2Id));
+    }
+
+    document.getElementById('matchDate').addEventListener('change', function () {
+    const selected = new Date(this.value);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    selected.setHours(0, 0, 0, 0);
+    const win = document.getElementById('winnerTeam');
+    
+    if (selected > today) {
+        win.disabled = true;
+        win.value = "";
+    } else {
+        win.disabled = false;  
+    }
+});
+
+    function filterTable() {
+        const format = document.getElementById('formatFilter').value.toLowerCase();
+        const team   = document.getElementById('teamFilter').value.toLowerCase();
+        document.querySelectorAll('#matchTable tbody tr').forEach(row => {
+            const rowFormat = row.cells[2]?.innerText.toLowerCase() || '';
+            const rowTeams  = row.cells[1]?.innerText.toLowerCase() || '';
+            row.style.display = (rowFormat.includes(format) && rowTeams.includes(team)) ? '' : 'none';
+        });
+    }
+</script>

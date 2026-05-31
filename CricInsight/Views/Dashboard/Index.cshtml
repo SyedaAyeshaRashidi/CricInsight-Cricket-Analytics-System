@@ -1,0 +1,526 @@
+﻿@model CricInsight.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;800&display=swap');
+
+    .dash-wrap {
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .dash-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 32px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+    }
+
+        .dash-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+            font-family: inherit;
+        }
+
+        .dash-header p {
+            color: #6e7681;
+            font-size: 13px;
+            margin: 4px 0 0;
+        }
+
+    .dash-time {
+        background: rgba(124, 58, 237, 0.08);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 12px;
+        color: lightgrey;
+        letter-spacing: 0.3px;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .s-card {
+        background: linear-gradient(145deg, #0d1117, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        border-radius: 14px;
+        padding: 22px 20px;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        animation: fadeUp 0.5s ease both;
+        box-shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+    }
+
+        .s-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2);
+        }
+
+        .s-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7c3aed, #4f46e5);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .s-card:hover::before {
+            opacity: 1;
+        }
+
+        .s-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .s-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .s-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .s-card:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+    .s-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        margin-bottom: 16px;
+        background: rgba(124, 58, 237, 0.15);
+        color: #a78bfa;
+    }
+
+    .s-val {
+        font-size: 36px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+
+    .s-lbl {
+        font-size: 12px;
+        color: #6e7681;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .s-sub {
+        font-size: 11px;
+        color: #30363d;
+        margin-top: 4px;
+    }
+
+    .bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .b-card {
+        background: linear-gradient(145deg, #110d1f, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        border-radius: 14px;
+        padding: 20px;
+        animation: fadeUp 0.5s ease 0.25s both;
+        box-shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+    }
+
+        .b-card:last-child {
+            animation-delay: 0.3s;
+        }
+
+    .b-card-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(124, 58, 237, 0.12);
+    }
+
+        .b-card-header span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e6edf3;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .b-card-header i {
+            color: #7c3aed;
+            font-size: 15px;
+        }
+
+    .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .dash-table thead th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #484f58;
+            padding: 0 8px 10px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .dash-table tbody tr {
+            border-top: 1px solid rgba(255,255,255,0.04);
+            transition: background 0.15s;
+        }
+
+            .dash-table tbody tr:hover {
+                background: rgba(124, 58, 237, 0.05);
+            }
+
+        .dash-table tbody td {
+            padding: 10px 8px;
+            font-size: 13px;
+            color: #c9d1d9;
+        }
+
+    .rank-num {
+        width: 22px;
+        height: 22px;
+        background: rgba(124,58,237,0.15);
+        color: #a78bfa;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .run-val {
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 30px;
+        color: #30363d;
+        font-size: 13px;
+    }
+
+        .empty-state i {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+    .badge-t20 {
+        background: #0c2a4a;
+        color: #60a5fa;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 20px;
+    }
+
+    .badge-odi {
+        background: #0a2e1a;
+        color: #4ade80;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 20px;
+    }
+
+    .badge-test {
+        background: #2a1a0a;
+        color: #fb923c;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 20px;
+    }
+
+    .tag-pak {
+        background: #0f2744;
+        color: #93c5fd;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+    }
+
+    .tag-ind {
+        background: #2d1a00;
+        color: #fbbf24;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+    }
+
+    .tag-aus {
+        background: #2a1f00;
+        color: #fcd34d;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+    }
+
+    .tag-eng {
+        background: #1a0a3d;
+        color: #c4b5fd;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+    }
+
+    .tag-custom {
+        background: #21262d;
+        color: #c9d1d9;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+    }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="dash-wrap">
+
+    <div class="dash-header">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back, Admin</p>
+        </div>
+        <div class="dash-time">
+            <i class="bi bi-clock me-1"></i>@DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")
+        </div>
+    </div>
+
+    <div class="stat-grid">
+        <div class="s-card">
+            <div class="s-icon"><i class="bi bi-person-fill"></i></div>
+            <div class="s-val">@Model.TotalPlayers</div>
+            <div class="s-lbl">Total Players</div>
+            <div class="s-sub">All teams combined</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon"><i class="bi bi-calendar3"></i></div>
+            <div class="s-val">@Model.TotalMatches</div>
+            <div class="s-lbl">Total Matches</div>
+            <div class="s-sub">All formats</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon"><i class="bi bi-bar-chart-fill"></i></div>
+            <div class="s-val">@Model.TotalRuns</div>
+            <div class="s-lbl">Total Runs</div>
+            <div class="s-sub">Career combined</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon"><i class="bi bi-trophy-fill"></i></div>
+            <div class="s-val">@Model.TotalWickets</div>
+            <div class="s-lbl">Total Wickets</div>
+            <div class="s-sub">Career combined</div>
+        </div>
+    </div>
+
+    <!-- Top Run Scorers + Top Wicket Takers -->
+    <div class="bottom-grid">
+        <div class="b-card">
+            <div class="b-card-header">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Top Run Scorers</span>
+            </div>
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Team</th>
+                        <th>Runs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.TopBatsmen.Count > 0)
+                    {
+                        int i = 1;
+                        foreach (var p in Model.TopBatsmen)
+                        {
+                            <tr>
+                                <td><span class="rank-num">@i</span></td>
+                                <td>@p.PlayerName</td>
+                                <td>
+                                    @{
+                                        var tc = p.TeamName switch
+                                        {
+                                            "Pakistan" => "tag-pak",
+                                            "India" => "tag-ind",
+                                            "Australia" => "tag-aus",
+                                            "England" => "tag-eng",
+                                            _ => "tag-custom"
+                                        };
+                                    }
+                                    <span class="@tc">@p.TeamName</span>
+                                </td>
+                                <td><span class="run-val">@p.Runs</span></td>
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <i class="bi bi-inbox"></i>
+                                    No data available
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="b-card">
+            <div class="b-card-header">
+                <i class="bi bi-award"></i>
+                <span>Top Wicket Takers</span>
+            </div>
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Team</th>
+                        <th>Wickets</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.TopBowlers.Count > 0)
+                    {
+                        int j = 1;
+                        foreach (var b in Model.TopBowlers)
+                        {
+                            <tr>
+                                <td><span class="rank-num">@j</span></td>
+                                <td>@b.PlayerName</td>
+                                <td>
+                                    @{
+                                        var bc = b.TeamName switch
+                                        {
+                                            "Pakistan" => "tag-pak",
+                                            "India" => "tag-ind",
+                                            "Australia" => "tag-aus",
+                                            "England" => "tag-eng",
+                                            _ => "tag-custom"
+                                        };
+                                    }
+                                    <span class="@bc">@b.TeamName</span>
+                                </td>
+                                <td><span class="run-val">@b.Wickets</span></td>
+                            </tr>
+                            j++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <i class="bi bi-inbox"></i>
+                                    No data available
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Upcoming Matches -->
+    <div class="b-card">
+        <div class="b-card-header">
+            <i class="bi bi-calendar-event"></i>
+            <span>Upcoming Matches</span>
+        </div>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Teams</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Format</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.UpcomingMatches.Count > 0)
+                {
+                    foreach (var m in Model.UpcomingMatches)
+                    {
+                        <tr>
+                            <td>@m.Teams</td>
+                            <td>@m.Date</td>
+                            <td>@m.Venue</td>
+                            <td>
+                                @{
+                                    var fc = m.Format switch
+                                    {
+                                        "T20" => "badge-t20",
+                                        "ODI" => "badge-odi",
+                                        _ => "badge-test"
+                                    };
+                                }
+                                <span class="@fc">@m.Format</span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <i class="bi bi-calendar-x"></i>
+                                No upcoming matches scheduled
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

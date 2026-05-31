@@ -1,0 +1,978 @@
+﻿@model List<CricInsight.Models.Player>
+
+@{
+    ViewData["Title"] = "Players";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .p-card {
+        background: linear-gradient(145deg, #0d1117, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+    }
+    .modal-inner {
+        background: linear-gradient(145deg, #0d1117, #110d1f);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 8px 40px rgba(124, 58, 237, 0.15);
+    }
+    .section-box {
+        background: #080c12;
+        border: 1px solid rgba(124, 58, 237, 0.1);
+        border-radius: 8px;
+        padding: 14px;
+        margin-bottom: 14px;
+    }
+    .section-label {
+        font-size: 11px;
+        color: #7c3aed;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .player-id  { background:#1a2535; color:#93c5fd; font-size:11px; padding:2px 8px; border-radius:4px; font-family:monospace; }
+    .role-badge { font-size:10px; padding:3px 8px; border-radius:20px; }
+    .role-badge.batsman { background:#085041; color:#5DCAA5; }
+    .role-badge.bowler  { background:#0C447C; color:#85B7EB; }
+    .role-card {
+        background: #080c12;
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        border-radius: 10px;
+        padding: 18px;
+        cursor: pointer;
+        transition: all .15s;
+        text-align: center;
+    }
+    .role-card:hover, .role-card.selected {
+        border-color: #7c3aed;
+        background: #0d0a1a;
+        box-shadow: 0 4px 16px rgba(124, 58, 237, 0.2);
+    }
+    .role-icon  { font-size:28px; margin-bottom:8px; }
+    .role-title { font-size:14px; font-weight:500; color:#ffffff; margin-bottom:4px; }
+    .role-desc  { font-size:11px; color:#484f58; }
+    .tag-custom { background:#21262d; color:#c9d1d9; font-size:10px; padding:2px 7px; border-radius:4px; }
+    .stat-box {
+        background: #080c12;
+        border: 1px solid rgba(124, 58, 237, 0.1);
+        border-radius: 8px;
+        padding: 12px;
+        text-align: center;
+    }
+    .stat-val { font-size:20px; font-weight:600; color:#fff; }
+    .stat-lbl { font-size:10px; color:#484f58; margin-top:2px; }
+    .p-table { width:100%; border-collapse:collapse; }
+    .p-table thead th {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #484f58;
+        padding: 0 10px 12px;
+        text-align: left;
+        font-weight: 500;
+    }
+    .p-table tbody tr {
+        border-top: 1px solid rgba(255,255,255,0.04);
+        transition: background 0.15s;
+    }
+    .p-table tbody tr:hover { background: rgba(124, 58, 237, 0.05); }
+    .p-table tbody td { padding: 11px 10px; font-size: 13px; color: #c9d1d9; }
+    .input-err-msg { color:#f85149; font-size:10px; margin-top:3px; }
+    input.err-border { border-color: #f85149 !important; }
+</style>
+
+<div class="page-header d-flex align-items-center justify-content-between">
+    <div>
+        <h1>Players</h1>
+        <p>Manage all cricket players</p>
+    </div>
+    <button class="btn-green" onclick="openAddModal()">
+        <i class="bi bi-plus"></i> Add Player
+    </button>
+</div>
+
+<div class="p-card">
+    <div class="d-flex gap-2 mb-3">
+        <input type="text" id="searchInput" class="form-control" style="max-width:300px" placeholder="Search player by name..." onkeyup="filterTable()" />
+        <select id="teamFilter" class="form-select" style="max-width:160px" onchange="filterTable()">
+            <option value="">All Teams</option>
+        </select>
+        <select id="roleFilter" class="form-select" style="max-width:160px" onchange="filterTable()">
+            <option value="">All Roles</option>
+            <option value="Batsman">Batsman</option>
+            <option value="Bowler">Bowler</option>
+        </select>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div style="background:#3d1a1a; border:1px solid #f85149; color:#f85149;
+                    padding:10px 16px; border-radius:8px; margin-bottom:14px; font-size:13px;">
+            <i class="bi bi-exclamation-triangle"></i> @TempData["Error"]
+        </div>
+    }
+
+    <table class="p-table" id="playersTable">
+        <thead>
+            <tr>
+                <th>Player ID</th>
+                <th>Player Name</th>
+                <th>Team</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr data-id="@p.PlayerId">
+                    <td><span class="player-id">PLR-@p.PlayerId.ToString("D3")</span></td>
+                    <td>@p.PlayerName</td>
+                    <td><span class="tag-custom">@p.TeamName</span></td>
+                    <td>
+                        @if (p.Role == "Batsman")
+                        {
+                            <span class="role-badge batsman">Batsman</span>
+                        }
+                        else
+                        {
+                            <span class="role-badge bowler">@p.Role</span>
+                        }
+                    </td>
+                    <td>
+                        <button class="btn-edit me-1" onclick="openViewStats(@p.PlayerId)">
+                            <i class="bi bi-bar-chart"></i> View Stats
+                        </button>
+                        <button class="btn-edit me-1" onclick="openEditModal(@p.PlayerId)">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                        <form method="post" asp-action="DeletePlayer" asp-controller="Players" style="display:inline;">
+                            <input type="hidden" name="playerId" value="@p.PlayerId" />
+                            <button type="submit" class="btn-del" onclick="return confirm('Delete @p.PlayerName?')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- View Stats Modal -->
+<div id="statsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1100; align-items:center; justify-content:center;">
+    <div class="modal-inner" style="width:600px; max-width:95%; max-height:90vh; overflow-y:auto;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 id="statsTitle" style="color:#fff; margin:0;"></h5>
+            <button onclick="closeStatsModal()" style="background:transparent; border:none; color:#8b949e; font-size:20px; cursor:pointer;">&times;</button>
+        </div>
+        <div id="statsContent"></div>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div id="addModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+    <div class="modal-inner" style="width:640px; max-width:95%; max-height:90vh; overflow-y:auto;">
+        <div id="step1">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h5 style="color:#ffffff; font-size:16px; margin:0;">Add New Player</h5>
+                    <p style="color:#484f58; font-size:12px; margin:0;">Step 1 of 2 — Select player role</p>
+                </div>
+                <button onclick="closeModal()" style="background:transparent; border:none; color:#8b949e; font-size:20px; cursor:pointer;">&times;</button>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="role-card" onclick="selectRole('Batsman')" id="card-Batsman">
+                        <div class="role-icon">🏏</div>
+                        <div class="role-title">Batsman</div>
+                        <div class="role-desc">Batting average, strike rate, centuries</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="role-card" onclick="selectRole('Bowler')" id="card-Bowler">
+                        <div class="role-icon">⚡</div>
+                        <div class="role-title">Bowler</div>
+                        <div class="role-desc">Wickets, economy, bowling average</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step2" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 style="color:#ffffff; font-size:16px; margin:0;" id="step2Title">Add Player</h5>
+                    <p style="color:#484f58; font-size:12px; margin:0;">Step 2 of 2 — Fill in player details</p>
+                </div>
+                <button onclick="closeModal()" style="background:transparent; border:none; color:#8b949e; font-size:20px; cursor:pointer;">&times;</button>
+            </div>
+            <form method="post" asp-action="AddPlayer" asp-controller="Players">
+                <input type="hidden" name="Role" id="hiddenRole" />
+
+                <div class="section-box">
+                    <div class="section-label">Basic Info</div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Player Name *</label>
+                            <input type="text" name="PlayerName" class="form-control" placeholder="Enter full name" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Team *</label>
+                            <select name="TeamId" class="form-select" required>
+                                <option value="">Select team</option>
+                                @foreach (var t in (ViewBag.Teams as List<CricInsight.Models.Team> ?? new List<CricInsight.Models.Team>()))
+                                {
+                                    <option value="@t.TeamId">@t.TeamName</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Date of Birth *</label>
+                            <input type="date" name="DateOfBirth" id="addDob" class="form-control" required max="@DateTime.Now.AddYears(-20).ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Batting Style *</label>
+                            <select name="BattingStyle" class="form-select" required>
+                                <option value="">Select style</option>
+                                <option>Right-hand</option>
+                                <option>Left-hand</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Total Matches *</label>
+                            <input type="number" name="TotalMatches" id="addMatches" class="form-control" min="1" placeholder="Enter matches" required
+                                   oninput="validateMatches(this)" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batting Stats -->
+                <div id="addBattingSection" class="section-box" style="display:none;">
+                    <div class="section-label">Batting Stats</div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Total Runs *</label>
+                            <input type="number" name="Runs" id="addRuns" class="form-control" min="0" placeholder="0"
+                                   oninput="validateRuns(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Balls Faced *</label>
+                            <input type="number" name="Balls" id="addBalls" class="form-control" min="0" placeholder="0"
+                                   oninput="validateBalls(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Times Out *</label>
+                            <input type="number" name="Outs" id="addOuts" class="form-control" min="0" placeholder="0"
+                                   oninput="validateOuts(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Centuries *</label>
+                            <input type="number" name="Centuries" id="addCenturies" class="form-control" min="0" placeholder="0"
+                                   oninput="validateCenturies(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Half Centuries *</label>
+                            <input type="number" name="HalfCenturies" id="addHalfCenturies" class="form-control" min="0" placeholder="0"
+                                   oninput="validateHalfCenturies(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Highest Score *</label>
+                            <input type="number" name="HighestScore" id="addHS" class="form-control" min="0" placeholder="0"
+                                   oninput="validateHS(this)" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Batting Avg <small style="color:#484f58;">(auto)</small></label>
+                            <input type="text" name="BattingAvg" id="addBatAvg" class="form-control" readonly style="background:#080c12;" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Strike Rate <small style="color:#484f58;">(auto)</small></label>
+                            <input type="text" name="StrikeRate" id="addSR" class="form-control" readonly style="background:#080c12;" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bowling Stats -->
+                <div id="addBowlingSection" class="section-box" style="display:none;">
+                    <div class="section-label">Bowling Stats</div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Bowling Style *</label>
+                            <input type="text" name="BowlingStyle" id="addBowlStyle" class="form-control" placeholder="e.g. Right-arm Fast" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Total Wickets *</label>
+                            <input type="number" name="Wickets" id="addWickets" class="form-control" min="0" placeholder="0"
+                                   oninput="validateWickets(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Overs Bowled *</label>
+                            <input type="number" name="Overs" id="addOvers" class="form-control" min="0" step="0.1" placeholder="0"
+                                   oninput="validateOvers(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Runs Conceded *</label>
+                            <input type="number" name="BowlRuns" id="addBowlRuns" class="form-control" min="0" placeholder="0"
+                                   oninput="validateBowlRuns(this)" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Best Figures *</label>
+                            <input type="text" name="BestFigures" id="addBestFigures" class="form-control" placeholder="e.g. 5/23"
+                                   oninput="validateBestFigures(this)" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Economy <small style="color:#484f58;">(auto)</small></label>
+                            <input type="text" name="Economy" id="addEconomy" class="form-control" readonly style="background:#080c12;" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Bowling Avg <small style="color:#484f58;">(auto)</small></label>
+                            <input type="text" name="BowlingAvg" id="addBowlAvg" class="form-control" readonly style="background:#080c12;" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <button type="button" onclick="goBack()" style="background:transparent; border:1px solid #30363d; color:#8b949e; border-radius:6px; padding:7px 16px; font-size:13px;">
+                        <i class="bi bi-arrow-left"></i> Back
+                    </button>
+                    <div class="d-flex gap-2">
+                        <button type="button" onclick="closeModal()" style="background:transparent; border:1px solid #30363d; color:#8b949e; border-radius:6px; padding:7px 16px; font-size:13px;">Cancel</button>
+                        <button type="submit" class="btn-green" onclick="return validateAndSave('add')">
+                            <i class="bi bi-floppy"></i> Save Player
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+    <div class="modal-inner" style="width:640px; max-width:95%; max-height:90vh; overflow-y:auto;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 style="color:#ffffff; font-size:16px; margin:0;">Edit Player</h5>
+            <button onclick="closeEditModal()" style="background:transparent; border:none; color:#8b949e; font-size:20px; cursor:pointer;">&times;</button>
+        </div>
+        <form method="post" asp-action="EditPlayer" asp-controller="Players">
+            <input type="hidden" name="PlayerId" id="editPlayerId" />
+            <input type="hidden" name="Role" id="editRole" />
+
+            <div class="section-box">
+                <div class="section-label">Basic Info</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Player Name *</label>
+                        <input type="text" name="PlayerName" id="editName" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Team *</label>
+                        <select name="TeamId" id="editTeam" class="form-select" required>
+                            @foreach (var t in (ViewBag.Teams as List<CricInsight.Models.Team> ?? new List<CricInsight.Models.Team>()))
+                            {
+                                <option value="@t.TeamId">@t.TeamName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date of Birth *</label>
+                        <input type="date" name="DateOfBirth" id="editDob" class="form-control" required max="@DateTime.Now.AddYears(-20).ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Batting Style *</label>
+                        <select name="BattingStyle" id="editBatStyle" class="form-select" required>
+                            <option value="">Select style</option>
+                            <option>Right-hand</option>
+                            <option>Left-hand</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Total Matches *</label>
+                        <input type="number" name="TotalMatches" id="editMatches" class="form-control" min="1" required
+                               oninput="validateMatches(this)" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Batting -->
+            <div id="editBattingSection" class="section-box" style="display:none;">
+                <div class="section-label">Batting Stats</div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Total Runs *</label>
+                        <input type="number" name="Runs" id="editRuns" class="form-control" min="0"
+                               oninput="validateRuns(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Balls Faced *</label>
+                        <input type="number" name="Balls" id="editBalls" class="form-control" min="0"
+                               oninput="validateBalls(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Times Out *</label>
+                        <input type="number" name="Outs" id="editOuts" class="form-control" min="0"
+                               oninput="validateOuts(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Centuries *</label>
+                        <input type="number" name="Centuries" id="editCenturies" class="form-control" min="0"
+                               oninput="validateCenturies(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Half Centuries *</label>
+                        <input type="number" name="HalfCenturies" id="editHalfCenturies" class="form-control" min="0"
+                               oninput="validateHalfCenturies(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Highest Score *</label>
+                        <input type="number" name="HighestScore" id="editHS" class="form-control" min="0"
+                               oninput="validateHS(this)" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Batting Avg <small style="color:#484f58;">(auto)</small></label>
+                        <input type="text" name="BattingAvg" id="editBatAvg" class="form-control" readonly style="background:#080c12;" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Strike Rate <small style="color:#484f58;">(auto)</small></label>
+                        <input type="text" name="StrikeRate" id="editSR" class="form-control" readonly style="background:#080c12;" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Bowling -->
+            <div id="editBowlingSection" class="section-box" style="display:none;">
+                <div class="section-label">Bowling Stats</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Bowling Style *</label>
+                        <input type="text" name="BowlingStyle" id="editBowlStyle" class="form-control" placeholder="e.g. Right-arm Fast" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Total Wickets *</label>
+                        <input type="number" name="Wickets" id="editWickets" class="form-control" min="0"
+                               oninput="validateWickets(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Overs Bowled *</label>
+                        <input type="number" name="Overs" id="editOvers" class="form-control" min="0" step="0.1"
+                               oninput="validateOvers(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Runs Conceded *</label>
+                        <input type="number" name="BowlRuns" id="editBowlRuns" class="form-control" min="0"
+                               oninput="validateBowlRuns(this)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Best Figures *</label>
+                        <input type="text" name="BestFigures" id="editBestFigures" class="form-control" placeholder="e.g. 5/23"
+                               oninput="validateBestFigures(this)" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Economy <small style="color:#484f58;">(auto)</small></label>
+                        <input type="text" name="Economy" id="editEconomy" class="form-control" readonly style="background:#080c12;" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Bowling Avg <small style="color:#484f58;">(auto)</small></label>
+                        <input type="text" name="BowlingAvg" id="editBowlAvg" class="form-control" readonly style="background:#080c12;" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-3">
+                <button type="button" onclick="closeEditModal()" style="background:transparent; border:1px solid #30363d; color:#8b949e; border-radius:6px; padding:7px 16px; font-size:13px;">Cancel</button>
+                <button type="submit" class="btn-green" onclick="return validateAndSave('edit')">
+                    <i class="bi bi-floppy"></i> Update Player
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const playersData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(p => new {
+        PlayerId      = p.PlayerId,
+        PlayerName    = p.PlayerName,
+        Role          = p.Role,
+        TeamId        = p.TeamId,
+        TeamName      = p.TeamName,
+        BattingStyle  = p.BattingStyle,
+        BowlingStyle  = p.BowlingStyle,
+        DateOfBirth   = p.DateOfBirth.HasValue ? p.DateOfBirth.Value.ToString("yyyy-MM-dd") : null,
+        TotalMatches  = p.TotalMatches,
+        Runs          = p.Runs,
+        Balls         = p.Balls,
+        Outs          = p.Outs,
+        Centuries     = p.Centuries,
+        HalfCenturies = p.HalfCenturies,
+        HighestScore  = p.HighestScore,
+        BattingAvg    = p.BattingAvg,
+        StrikeRate    = p.StrikeRate,
+        Wickets       = p.Wickets,
+        Overs         = p.Overs,
+        BowlRuns      = p.BowlRuns,
+        Economy       = p.Economy,
+        BowlingAvg    = p.BowlingAvg,
+        BestFigures   = p.BestFigures
+    })));
+
+    let selectedRole = '';
+
+    // ---- Helper: get prefix from input id ----
+    function getPrefix(input) {
+        return input.id.startsWith('edit') ? 'edit' : 'add';
+    }
+
+    // ---- Error Helpers ----
+    function showErr(input, msg) {
+        clearErr(input);
+        input.classList.add('err-border');
+        const err = document.createElement('div');
+        err.className = 'input-err-msg';
+        err.textContent = msg;
+        input.parentNode.appendChild(err);
+    }
+    function clearErr(input) {
+        if (!input) return;
+        input.classList.remove('err-border');
+        const e = input.parentNode?.querySelector('.input-err-msg');
+        if (e) e.remove();
+    }
+
+    // ---- Real-time Validators ----
+
+    function validateMatches(input) {
+        const val = parseInt(input.value) || 0;
+        if (val < 1) {
+            showErr(input, 'Matches must be at least 1!');
+        } else {
+            clearErr(input);
+        }
+        const p = getPrefix(input);
+        // Re-validate dependent fields
+        const outsEl     = document.getElementById(p + 'Outs');
+        const ballsEl    = document.getElementById(p + 'Balls');
+        const wicketsEl  = document.getElementById(p + 'Wickets');
+        const oversEl    = document.getElementById(p + 'Overs');
+        if (outsEl?.value)    validateOuts(outsEl);
+        if (ballsEl?.value)   validateBalls(ballsEl);
+        if (wicketsEl?.value) validateWickets(wicketsEl);
+        if (oversEl?.value)   validateOvers(oversEl);
+        calculateStats(p);
+    }
+
+    function validateRuns(input) {
+        const val = parseInt(input.value);
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Runs cannot be negative!');
+        } else {
+            clearErr(input);
+        }
+        const p = getPrefix(input);
+        const hsEl    = document.getElementById(p + 'HS');
+        const centsEl = document.getElementById(p + 'Centuries');
+        const hcEl    = document.getElementById(p + 'HalfCenturies');
+        if (hsEl?.value)    validateHS(hsEl);
+        if (centsEl?.value) validateCenturies(centsEl);
+        if (hcEl?.value)    validateHalfCenturies(hcEl);
+        calculateStats(p);
+    }
+
+    function validateBalls(input) {
+        const val  = parseInt(input.value) || 0;
+        const p    = getPrefix(input);
+        const matches = parseInt(document.getElementById(p + 'Matches')?.value) || 0;
+        const maxBalls = matches * 300;
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else if (matches > 0 && val > maxBalls) {
+            input.value = maxBalls;
+            showErr(input, `Max ${maxBalls} balls for ${matches} matches!`);
+        } else {
+            clearErr(input);
+        }
+        calculateStats(p);
+    }
+
+    function validateOuts(input) {
+        const val  = parseInt(input.value) || 0;
+        const p    = getPrefix(input);
+        const matches = parseInt(document.getElementById(p + 'Matches')?.value) || 0;
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else if (matches > 0 && val > matches) {
+            input.value = matches;
+            showErr(input, `Times Out cannot exceed Matches (${matches})!`);
+        } else {
+            clearErr(input);
+        }
+        calculateStats(p);
+    }
+
+    function validateHS(input) {
+        const val  = parseInt(input.value) || 0;
+        const p    = getPrefix(input);
+        const runs = parseInt(document.getElementById(p + 'Runs')?.value) || 0;
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else if (runs > 0 && val > runs) {
+            input.value = runs;
+            showErr(input, `Highest Score cannot exceed Total Runs (${runs})!`);
+        } else {
+            clearErr(input);
+        }
+    }
+
+    function validateCenturies(input) {
+        const val  = parseInt(input.value) || 0;
+        const p    = getPrefix(input);
+        const runs = parseInt(document.getElementById(p + 'Runs')?.value) || 0;
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else if (runs > 0 && val * 100 > runs) {
+            const max = Math.floor(runs / 100);
+            input.value = max;
+            showErr(input, `Max ${max} centuries for ${runs} runs!`);
+        } else {
+            clearErr(input);
+        }
+        // Re-check half centuries
+        const p2 = getPrefix(input);
+        const hcEl = document.getElementById(p2 + 'HalfCenturies');
+        if (hcEl?.value) validateHalfCenturies(hcEl);
+    }
+
+    function validateHalfCenturies(input) {
+        const val   = parseInt(input.value) || 0;
+        const p     = getPrefix(input);
+        const runs  = parseInt(document.getElementById(p + 'Runs')?.value)      || 0;
+        const cents = parseInt(document.getElementById(p + 'Centuries')?.value) || 0;
+        const runsAfterCents = runs - (cents * 100);
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else if (runs > 0 && val * 50 > runsAfterCents) {
+            const max = Math.floor(runsAfterCents / 50);
+            input.value = max < 0 ? 0 : max;
+            showErr(input, `Max ${max < 0 ? 0 : max} half centuries for remaining runs!`);
+        } else {
+            clearErr(input);
+        }
+    }
+
+    function validateWickets(input) {
+        const val     = parseInt(input.value) || 0;
+        const p       = getPrefix(input);
+        const matches = parseInt(document.getElementById(p + 'Matches')?.value) || 0;
+        const maxW    = matches * 10;
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else if (matches > 0 && val > maxW) {
+            input.value = maxW;
+            showErr(input, `Max ${maxW} wickets for ${matches} matches!`);
+        } else {
+            clearErr(input);
+        }
+        // Re-check best figures
+        const bestEl = document.getElementById(p + 'BestFigures');
+        if (bestEl?.value) validateBestFigures(bestEl);
+        calculateStats(p);
+    }
+
+    function validateOvers(input) {
+        const val     = parseFloat(input.value) || 0;
+        const p       = getPrefix(input);
+        const matches = parseInt(document.getElementById(p + 'Matches')?.value) || 0;
+        const maxOv   = matches * 50;
+
+        // Check decimal — max .5 per over
+        const str = input.value;
+        if (str.includes('.')) {
+            const dec = parseInt(str.split('.')[1]);
+            if (dec > 5) {
+                input.value = Math.floor(val) + '.5';
+                showErr(input, 'Overs decimal max is .5 (e.g. 4.5)!');
+                calculateStats(p);
+                return;
+            }
+        }
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else if (matches > 0 && val > maxOv) {
+            input.value = maxOv;
+            showErr(input, `Max ${maxOv} overs for ${matches} matches!`);
+        } else {
+            clearErr(input);
+        }
+        calculateStats(p);
+    }
+
+    function validateBowlRuns(input) {
+        const val = parseInt(input.value) || 0;
+        const p   = getPrefix(input);
+        if (val < 0) {
+            input.value = 0;
+            showErr(input, 'Cannot be negative!');
+        } else {
+            clearErr(input);
+        }
+        calculateStats(p);
+    }
+
+    function validateBestFigures(input) {
+        if (!input.value) return;
+        const val     = input.value.trim();
+        const p       = getPrefix(input);
+        const wickets = parseInt(document.getElementById(p + 'Wickets')?.value) || 0;
+        const parts   = val.split('/');
+        if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) {
+            showErr(input, 'Format must be like 5/23!');
+        } else if (parseInt(parts[0]) > wickets) {
+            showErr(input, `Best Figures wickets cannot exceed Total Wickets (${wickets})!`);
+        } else if (parseInt(parts[0]) < 0 || parseInt(parts[1]) < 0) {
+            showErr(input, 'Best Figures cannot have negative values!');
+        } else {
+            clearErr(input);
+        }
+    }
+
+    // ---- Final Save Validation ----
+    function validateAndSave(prefix) {
+        const role = prefix === 'add'
+            ? document.getElementById('hiddenRole').value
+            : document.getElementById('editRole').value;
+
+        const nameEl     = prefix === 'add' ? document.querySelector('#step2 [name="PlayerName"]') : document.getElementById('editName');
+        const teamEl     = prefix === 'add' ? document.querySelector('#step2 [name="TeamId"]')     : document.getElementById('editTeam');
+        const dobEl      = document.getElementById(prefix + 'Dob');
+        const batStyleEl = prefix === 'add' ? document.querySelector('#step2 [name="BattingStyle"]') : document.getElementById('editBatStyle');
+        const matches    = parseInt(document.getElementById(prefix + 'Matches')?.value) || 0;
+
+        if (!nameEl?.value.trim())  { alert('Player Name is required!');          return false; }
+        if (!teamEl?.value)         { alert('Please select a Team!');             return false; }
+        if (!dobEl?.value)          { alert('Date of Birth is required!');        return false; }
+        if (!batStyleEl?.value)     { alert('Please select Batting Style!');      return false; }
+        if (matches < 1)            { alert('Total Matches must be at least 1!'); return false; }
+
+        if (role === 'Batsman') {
+            const runs  = parseInt(document.getElementById(prefix + 'Runs')?.value)           || 0;
+            const balls = parseInt(document.getElementById(prefix + 'Balls')?.value)          || 0;
+            const outs  = parseInt(document.getElementById(prefix + 'Outs')?.value)           || 0;
+            const hs    = parseInt(document.getElementById(prefix + 'HS')?.value)             || 0;
+            const cents = parseInt(document.getElementById(prefix + 'Centuries')?.value)      || 0;
+            const hc    = parseInt(document.getElementById(prefix + 'HalfCenturies')?.value)  || 0;
+
+            if (runs  < 0)  { alert('Runs cannot be negative!');          return false; }
+            if (balls < 0)  { alert('Balls Faced cannot be negative!');   return false; }
+            if (outs  < 0)  { alert('Times Out cannot be negative!');     return false; }
+            if (hs    < 0)  { alert('Highest Score cannot be negative!'); return false; }
+            if (cents < 0)  { alert('Centuries cannot be negative!');     return false; }
+            if (hc    < 0)  { alert('Half Centuries cannot be negative!');return false; }
+
+            if (outs > matches)         { alert(`Times Out (${outs}) cannot exceed Matches (${matches})!`);    return false; }
+            if (balls > matches * 300)  { alert(`Balls Faced too high for ${matches} matches!`);               return false; }
+            if (hs > runs && runs > 0)  { alert(`Highest Score (${hs}) cannot exceed Total Runs (${runs})!`);  return false; }
+            if (cents * 100 > runs)     { alert(`Centuries (${cents}) don't match Total Runs (${runs})!`);     return false; }
+            if ((cents * 100 + hc * 50) > runs) { alert(`Centuries + Half Centuries exceed Total Runs!`);      return false; }
+        }
+
+        if (role === 'Bowler') {
+            const bowlStyleEl = document.getElementById(prefix + 'BowlStyle');
+            const wickets     = parseInt(document.getElementById(prefix + 'Wickets')?.value)  || 0;
+            const overs       = parseFloat(document.getElementById(prefix + 'Overs')?.value)  || 0;
+            const bowlRuns    = parseInt(document.getElementById(prefix + 'BowlRuns')?.value) || 0;
+            const best        = document.getElementById(prefix + 'BestFigures')?.value || '';
+
+            if (!bowlStyleEl?.value.trim()) { alert('Bowling Style is required!');  return false; }
+            if (!best.trim())               { alert('Best Figures is required!');   return false; }
+            if (wickets  < 0)  { alert('Wickets cannot be negative!');       return false; }
+            if (overs    < 0)  { alert('Overs cannot be negative!');         return false; }
+            if (bowlRuns < 0)  { alert('Runs Conceded cannot be negative!'); return false; }
+
+            if (wickets > matches * 10) { alert(`Wickets too high for ${matches} matches!`);  return false; }
+            if (overs > matches * 50)   { alert(`Overs too high for ${matches} matches!`);    return false; }
+
+            const oversStr = document.getElementById(prefix + 'Overs')?.value || '';
+            if (oversStr.includes('.') && parseInt(oversStr.split('.')[1]) > 5) {
+                alert('Overs decimal max is .5!'); return false;
+            }
+
+            if (best) {
+                const parts = best.split('/');
+                if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) {
+                    alert('Best Figures format must be like 5/23!'); return false;
+                }
+                if (parseInt(parts[0]) > wickets) {
+                    alert(`Best Figures wickets cannot exceed Total Wickets (${wickets})!`); return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    // ---- Add Modal ----
+    function openAddModal() {
+        selectedRole = '';
+        document.getElementById('step1').style.display = 'block';
+        document.getElementById('step2').style.display = 'none';
+        document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('addModal').style.display = 'flex';
+    }
+
+    function selectRole(role) {
+        selectedRole = role;
+        document.getElementById('hiddenRole').value = role;
+        document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('card-' + role).classList.add('selected');
+        setTimeout(() => {
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+            document.getElementById('step2Title').textContent = 'Add ' + role;
+            document.getElementById('addBattingSection').style.display = role === 'Batsman' ? 'block' : 'none';
+            document.getElementById('addBowlingSection').style.display = role === 'Bowler'  ? 'block' : 'none';
+        }, 200);
+    }
+
+    function goBack() {
+        document.getElementById('step1').style.display = 'block';
+        document.getElementById('step2').style.display = 'none';
+    }
+
+    function closeModal() {
+        document.getElementById('addModal').style.display = 'none';
+        document.getElementById('step1').style.display = 'block';
+        document.getElementById('step2').style.display = 'none';
+    }
+
+    // ---- Edit Modal ----
+    function openEditModal(playerId) {
+        const p = playersData.find(x => x.PlayerId === playerId);
+        if (!p) return;
+
+        document.getElementById('editPlayerId').value      = p.PlayerId;
+        document.getElementById('editRole').value          = p.Role;
+        document.getElementById('editName').value          = p.PlayerName;
+        document.getElementById('editTeam').value          = p.TeamId;
+        document.getElementById('editDob').value           = p.DateOfBirth || '';
+        document.getElementById('editBatStyle').value      = p.BattingStyle || '';
+        document.getElementById('editMatches').value       = p.TotalMatches || '';
+        document.getElementById('editRuns').value          = p.Runs ?? '';
+        document.getElementById('editBalls').value         = p.Balls ?? '';
+        document.getElementById('editOuts').value          = p.Outs ?? '';
+        document.getElementById('editCenturies').value     = p.Centuries ?? '';
+        document.getElementById('editHalfCenturies').value = p.HalfCenturies ?? '';
+        document.getElementById('editHS').value            = p.HighestScore ?? '';
+        document.getElementById('editWickets').value       = p.Wickets ?? '';
+        document.getElementById('editBowlStyle').value     = p.BowlingStyle || '';
+        document.getElementById('editBestFigures').value   = p.BestFigures || '';
+        document.getElementById('editOvers').value         = p.Overs ?? '';
+        document.getElementById('editBowlRuns').value      = p.BowlRuns ?? '';
+
+        document.getElementById('editBattingSection').style.display = p.Role === 'Batsman' ? 'block' : 'none';
+        document.getElementById('editBowlingSection').style.display = p.Role === 'Bowler'  ? 'block' : 'none';
+
+        calculateStats('edit');
+        document.getElementById('editModal').style.display = 'flex';
+    }
+
+    function closeEditModal() {
+        document.getElementById('editModal').style.display = 'none';
+    }
+
+    // ---- View Stats ----
+    function openViewStats(playerId) {
+        const p = playersData.find(x => x.PlayerId === playerId);
+        if (!p) return;
+
+        document.getElementById('statsTitle').textContent = p.PlayerName + ' — Stats';
+
+        let html = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+            <div class="stat-box"><div class="stat-val">${p.TeamName}</div><div class="stat-lbl">Team</div></div>
+            <div class="stat-box"><div class="stat-val">${p.Role}</div><div class="stat-lbl">Role</div></div>
+            <div class="stat-box"><div class="stat-val">${p.BattingStyle || '—'}</div><div class="stat-lbl">Batting Style</div></div>
+            <div class="stat-box"><div class="stat-val">${p.DateOfBirth || '—'}</div><div class="stat-lbl">Date of Birth</div></div>
+            <div class="stat-box"><div class="stat-val">${p.TotalMatches ?? '—'}</div><div class="stat-lbl">Matches</div></div>
+        </div>`;
+
+        if (p.Role === 'Batsman') {
+            html += `
+            <div style="font-size:11px; color:#8957e5; margin-bottom:8px; text-transform:uppercase;">Batting Stats</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+                <div class="stat-box"><div class="stat-val">${p.Runs ?? '—'}</div><div class="stat-lbl">Runs</div></div>
+                <div class="stat-box"><div class="stat-val">${p.BattingAvg ?? '—'}</div><div class="stat-lbl">Average</div></div>
+                <div class="stat-box"><div class="stat-val">${p.StrikeRate ?? '—'}</div><div class="stat-lbl">Strike Rate</div></div>
+                <div class="stat-box"><div class="stat-val">${p.Centuries ?? '—'}</div><div class="stat-lbl">Centuries</div></div>
+                <div class="stat-box"><div class="stat-val">${p.HalfCenturies ?? '—'}</div><div class="stat-lbl">Half Centuries</div></div>
+                <div class="stat-box"><div class="stat-val">${p.HighestScore ?? '—'}</div><div class="stat-lbl">Highest Score</div></div>
+            </div>`;
+        } else {
+            html += `
+            <div style="font-size:11px; color:#8957e5; margin-bottom:8px; text-transform:uppercase;">Bowling Stats</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+                <div class="stat-box"><div class="stat-val">${p.Wickets ?? '—'}</div><div class="stat-lbl">Wickets</div></div>
+                <div class="stat-box"><div class="stat-val">${p.Economy ?? '—'}</div><div class="stat-lbl">Economy</div></div>
+                <div class="stat-box"><div class="stat-val">${p.BowlingAvg ?? '—'}</div><div class="stat-lbl">Bowling Avg</div></div>
+                <div class="stat-box"><div class="stat-val">${p.Overs ?? '—'}</div><div class="stat-lbl">Overs</div></div>
+                <div class="stat-box"><div class="stat-val">${p.BowlRuns ?? '—'}</div><div class="stat-lbl">Runs Conceded</div></div>
+                <div class="stat-box"><div class="stat-val">${p.BestFigures || '—'}</div><div class="stat-lbl">Best Figures</div></div>
+            </div>`;
+        }
+
+        document.getElementById('statsContent').innerHTML = html;
+        document.getElementById('statsModal').style.display = 'flex';
+    }
+
+    function closeStatsModal() {
+        document.getElementById('statsModal').style.display = 'none';
+    }
+
+    // ---- Calculate Stats ----
+    function calculateStats(prefix) {
+        const g = id => parseFloat(document.getElementById(prefix + id)?.value) || 0;
+        const s = (id, val) => { const el = document.getElementById(prefix + id); if(el) el.value = val; };
+
+        const runs = g('Runs'), balls = g('Balls'), outs = g('Outs');
+        s('BatAvg', outs  > 0 ? (runs / outs).toFixed(2)          : '');
+        s('SR',     balls > 0 ? ((runs / balls) * 100).toFixed(2) : '');
+
+        const wickets = g('Wickets'), overs = g('Overs'), bowlRuns = g('BowlRuns');
+        s('Economy', overs   > 0 ? (bowlRuns / overs).toFixed(2)   : '');
+        s('BowlAvg', wickets > 0 ? (bowlRuns / wickets).toFixed(2) : '');
+    }
+
+    // ---- Filter ----
+    function filterTable() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const team   = document.getElementById('teamFilter').value.toLowerCase();
+        const role   = document.getElementById('roleFilter').value.toLowerCase();
+        document.querySelectorAll('#playersTable tbody tr').forEach(row => {
+            const name    = row.cells[1].textContent.toLowerCase();
+            const rowTeam = row.cells[2].textContent.toLowerCase();
+            const rowRole = row.cells[3].textContent.toLowerCase();
+            row.style.display = (name.includes(search) && rowTeam.includes(team) && rowRole.includes(role)) ? '' : 'none';
+        });
+    }
+
+    window.addEventListener('load', function () {
+        const teams = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            (ViewBag.Teams as List<CricInsight.Models.Team> ?? new List<CricInsight.Models.Team>())
+            .Select(t => t.TeamName)));
+        const tf = document.getElementById('teamFilter');
+        teams.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t; opt.textContent = t;
+            tf.appendChild(opt);
+        });
+    });
+</script>
