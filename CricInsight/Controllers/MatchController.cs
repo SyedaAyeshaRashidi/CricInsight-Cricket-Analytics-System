@@ -51,7 +51,6 @@ namespace CricInsight.Controllers
                 }
             }
 
-            // Teams dropdown
             var teams = new List<Team>();
             using (var con2 = new SqlConnection(_conn))
             {

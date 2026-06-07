@@ -262,3 +262,4 @@ D:\SSUET\4th SEMESTER\DBMS LAB\CricInsight\CricInsight\bin\Debug\net8.0\runtimes
 D:\SSUET\4th SEMESTER\DBMS LAB\CricInsight\CricInsight\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 D:\SSUET\4th SEMESTER\DBMS LAB\CricInsight\CricInsight\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
 D:\SSUET\4th SEMESTER\DBMS LAB\CricInsight\CricInsight\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\SSUET\4th SEMESTER\DBMS LAB\CricInsight\CricInsight\obj\Debug\net8.0\CricInsight.sourcelink.json

@@ -1,0 +1,479 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\players\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\players\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\controllers\\playerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\controllers\\playerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\cricinsight.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\cricinsight.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\teams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\teams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\match\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\match\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\models\\team.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\models\\team.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\models\\players.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\models\\players.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\models\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\models\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\controllers\\teamscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\controllers\\teamscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\controllers\\matchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\controllers\\matchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|d:\\ssuet\\4th semester\\dbms lab\\cricinsight\\cricinsight\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78AA57BC-74DF-4C23-ABDD-0524EDF0EEB6}|CricInsight\\CricInsight.csproj|solutionrelative:cricinsight\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CricInsight.csproj",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\CricInsight.csproj",
+              "RelativeDocumentMoniker": "CricInsight\\CricInsight.csproj",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\CricInsight.csproj",
+              "RelativeToolTip": "CricInsight\\CricInsight.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-05-29T23:23:55.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "CricInsight\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T19:50:10.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAAANcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-09T20:15:44.19Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAACUAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-09T19:51:21.253Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T17:45:36.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PlayersController.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\PlayersController.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Controllers\\PlayersController.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\PlayersController.cs",
+              "RelativeToolTip": "CricInsight\\Controllers\\PlayersController.cs",
+              "ViewState": "AgIAAIYAAAAAAAAAAAAgwAAAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T20:34:54.399Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Players\\Index.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Players\\Index.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Players\\Index.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Players\\Index.cshtml",
+              "ViewState": "AgIAAFoCAAAAAAAAAAAAAJUDAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-09T20:36:00.683Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Program.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Program.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Program.cs",
+              "RelativeToolTip": "CricInsight\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T20:05:43.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\appsettings.json",
+              "RelativeDocumentMoniker": "CricInsight\\appsettings.json",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\appsettings.json",
+              "RelativeToolTip": "CricInsight\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-12T20:47:14.068Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": ".gitignore",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\.gitignore",
+              "RelativeDocumentMoniker": "CricInsight\\.gitignore",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\.gitignore",
+              "RelativeToolTip": "CricInsight\\.gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMjSURBVFhH5VbLTttAFL20DivaRHxJt20lVD6g5AMaEEII0Q3QIkqFqGhBBcqbkBDeNJWSBSvCD/AL/QRWbEsXJXEcZ3rvzDgZ22PXoZFYcOLDHV/bM3fOGQ\u002BGewVjTLbuDx0yulAoFHhlVGCTeI4/anhzzrm4zCDWGbsxTbP37ejoT95hq6ACbNv2saay5mWN1et1ViwW2dXVFTs6Pv6V3c09k10G4pGMLvDZILBDsIm2YN22MSqs24DFNEj3E7q7u6H3VW8iFjMuM9lsaBGhBXjRzGqda4CKi8efQk9PT8IwYpfpnUxgEaEF6MtAONcDbkA7eBFPurrg5YvniZhhXMpLPminks//YKnUGzg/P5eZaEgmk3B2dgbX19cyI2B0dsLE2Jh2LG3yez7P\u002BlMpnIXwlECrXQAfoanLINrUDUY8bn7fKMowMB4bUCgWYGJ8XDuW1gJVW/6aUc8czqjKLc7gEvF4AhIJSdlWuvNBW9Xp6SnrHxiAUosW6NDXl4SdTAbev5vQjqXFyckJf9fNqiVoVpusVlkFY8U0lYismKzsYoXdlivMsmpsfWMzUIOAt4D\u002ByIajH6kvUx28pUxI3tIEJpRc00I/tLLgLsYGBwfbZsFWehumJiejW3B4dMS3VyGxJMrK6ZFdJ30ZpSf5HQtW19YDJQjZiCQbFuAE1BXvDhJ0vzeH504fGmhlOTg4ZENDQ1AqtcOCPtjY3ILpD1PRLdjfP\u002BD/3RpSK3L7JffLrrJqWWx5ZSVQAr0FjogUHLqbCjAjDj\u002Bk9CEO6C3I7e2x4eFhuCiVZObueI0WrK1vwMzH6egW7OZyzEIL/FI7FJIHyX57W2Z/JMmCxaXlQA2CNyIXKCFJF8XB6QNe9\u002BZbfguy2V02MjICFxftsWBldRVmZ2aiW4CfUXwD0cqroyK5l2TBwtfFQAlCNqIIILk1knvRsgX4Dcfwk7ptFiwtf4O5T7PRLdhO76AFFspb5vKGSfwvkgVf5hdatID/uMIi8uzdEfa8tgA\u002BMgK/6/\u002BbhJbXwObWNj7jLDARaRrunOxYk2vksS/nfP7zXPQ18IAA8Bcyv5bYM78zewAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-05-31T18:15:10.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T17:45:32.62Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Teams\\Index.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Teams\\Index.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Teams\\Index.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Teams\\Index.cshtml",
+              "ViewState": "AgIAALkAAAAAAAAAAAAAAKwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T06:00:05.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-01T05:26:54.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-13T13:21:05.522Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAFEBAAAAAAAAAAAAAFYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-09T20:24:16.142Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Match\\Index.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Match\\Index.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Match\\Index.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Match\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-09T20:41:20.679Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T17:46:50.122Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "CricInsight\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "CricInsight\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAAAFIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T17:46:46.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Team.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\Team.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Models\\Team.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\Team.cs",
+              "RelativeToolTip": "CricInsight\\Models\\Team.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T20:32:32.083Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Players.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\Players.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Models\\Players.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\Players.cs",
+              "RelativeToolTip": "CricInsight\\Models\\Players.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T21:04:18.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Match.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\Match.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Models\\Match.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\Match.cs",
+              "RelativeToolTip": "CricInsight\\Models\\Match.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T09:54:16.434Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "CricInsight\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T17:45:46.03Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Models\\DashboardViewModel.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Models\\DashboardViewModel.cs",
+              "RelativeToolTip": "CricInsight\\Models\\DashboardViewModel.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAA1wCAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T11:28:32.979Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "TeamsController.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\TeamsController.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Controllers\\TeamsController.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\TeamsController.cs",
+              "RelativeToolTip": "CricInsight\\Controllers\\TeamsController.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAkwF0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T05:58:27.922Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "MatchController.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\MatchController.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Controllers\\MatchController.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\MatchController.cs",
+              "RelativeToolTip": "CricInsight\\Controllers\\MatchController.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAYwDUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T20:40:14.416Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "CricInsight\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T19:22:08.425Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "CricInsight\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\SSUET\\4th SEMESTER\\DBMS LAB\\CricInsight\\CricInsight\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "CricInsight\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T20:09:45.348Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

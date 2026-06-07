@@ -1,15 +1,14 @@
- CREATE DATABASE CricInsight;
+CREATE DATABASE CricInsight;
 GO
 
 USE CricInsight;
 GO
---Teams
 CREATE TABLE Teams (
     TeamId   INT IDENTITY(1,1) PRIMARY KEY,
     TeamName VARCHAR(100) NOT NULL,
     TeamCode VARCHAR(5)   NOT NULL
 );
---Players
+
 CREATE TABLE Players (
     PlayerId   INT IDENTITY(1,1) PRIMARY KEY,
     PlayerName VARCHAR(100) NOT NULL,
@@ -34,7 +33,7 @@ CREATE TABLE Players (
     BowlingAvg    DECIMAL(5,2),
     BestFigures   VARCHAR(10)
     );
-    --Matches
+    
     CREATE TABLE Matches (
     MatchId     INT IDENTITY(1,1) PRIMARY KEY,
     Team1Id     INT FOREIGN KEY REFERENCES Teams(TeamId),
@@ -45,15 +44,29 @@ CREATE TABLE Players (
     Format NVARCHAR(10)
     );
 
+CREATE TABLE Admins (
+    AdminId  INT IDENTITY(1,1) PRIMARY KEY,
+    Username VARCHAR(50) NOT NULL,
+    Password VARCHAR(50) NOT NULL
+);
 
-Select * From Teams
-
-Select * From Players
-
-Select * From Matches
+INSERT INTO Admins (Username, Password) 
+VALUES ('admin', 'admin123#'),
+('admin1', 'admin1234#');
 
 
---Dashboard
+
+
+
+
+
+
+
+
+
+
+
+
 
 SELECT COUNT(*) AS TotalPlayers 
 FROM Players;
@@ -87,33 +100,7 @@ JOIN Teams t2 ON m.Team2Id = t2.TeamId
 WHERE m.MatchDate >= CAST(GETDATE() AS DATE)
 ORDER BY m.MatchDate ASC;
 
---Admins
-CREATE TABLE Admins (
-    AdminId  INT IDENTITY(1,1) PRIMARY KEY,
-    Username VARCHAR(50) NOT NULL,
-    Password VARCHAR(50) NOT NULL
-);
 
-INSERT INTO Admins (Username, Password) 
-VALUES ('admin', 'admin123#'),
-('admin1', 'admin1234#');
 
-Select * FROM Admins
+        
 
---SELECT PlayerName, Runs
---FROM Players
---WHERE Runs > (
-  --  SELECT AVG(Runs) 
-    --FROM Players
-  --  WHERE Runs IS NOT NULL
---)
---ORDER BY Runs DESC;
-
-Select p.PlayerName,
-       p.Runs,
-       p.Wickets,
-       p.Role,
-       t.TeamName FROM Players p
-      JOIN Teams t on p.TeamID= t.TeamId
-      -- WHERE Role = 'Bowler'
-      Order by p.Role

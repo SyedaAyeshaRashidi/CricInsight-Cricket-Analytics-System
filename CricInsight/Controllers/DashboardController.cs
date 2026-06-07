@@ -45,7 +45,6 @@ namespace CricInsight.Controllers
     FROM Players p
     JOIN Teams t ON p.TeamId = t.TeamId
     WHERE p.Role = 'Batsman'
-    AND p.Runs IS NOT NULL
     ORDER BY p.Runs DESC", con); var r5 = cmd5.ExecuteReader();
                 while (r5.Read())
                 {
@@ -66,7 +65,6 @@ namespace CricInsight.Controllers
                  FROM Players p
                  JOIN Teams t ON p.TeamId = t.TeamId
                  WHERE p.Role = 'Bowler'
-                 AND p.Wickets IS NOT NULL
                  ORDER BY p.Wickets DESC", con);
                 var r7 = cmd7.ExecuteReader();
                 while (r7.Read())

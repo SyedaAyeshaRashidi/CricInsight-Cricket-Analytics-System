@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CricInsight")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a6b7fb1941b959f80d86cd7a5cba5b0757a3b5e")]
 [assembly: System.Reflection.AssemblyProductAttribute("CricInsight")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CricInsight")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
